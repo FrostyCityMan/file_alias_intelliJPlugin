@@ -6,15 +6,12 @@ import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.ui.Messages
 
-/**
- * Action to edit the alias of the selected file.
- */
 class EditAliasAction : AnAction() {
 
     override fun update(e: AnActionEvent) {
         val project = e.project
         val vf = ActionUtil.selectedFile(e)
-        val enabled = project != null && vf != null && AliasService.getInstance(project!!).hasAlias(vf)
+        val enabled = project != null && vf != null && AliasService.getInstance(project).hasAlias(vf)
         e.presentation.isEnabledAndVisible = enabled
     }
 
@@ -29,7 +26,11 @@ class EditAliasAction : AnAction() {
         if (!dialog.showAndGet()) return
 
         if (!dialog.isValidAlias()) {
-            Messages.showErrorDialog(project, "Alias must be 1–40 characters and cannot contain whitespace characters.", "Invalid Alias")
+            Messages.showErrorDialog(
+                project,
+                "Alias는 1~40자이며 개행/탭을 포함할 수 없습니다.",
+                "Invalid Alias"
+            )
             return
         }
 

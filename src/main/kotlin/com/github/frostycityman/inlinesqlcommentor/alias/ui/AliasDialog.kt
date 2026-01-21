@@ -7,9 +7,6 @@ import javax.swing.JComponent
 import javax.swing.JLabel
 import javax.swing.JPanel
 
-/**
- * Dialog for entering or editing a file alias.
- */
 class AliasDialog(
     title: String,
     initial: String? = null
@@ -24,7 +21,7 @@ class AliasDialog(
 
     override fun createCenterPanel(): JComponent {
         val panel = JPanel(BorderLayout(0, 8))
-        panel.add(JLabel("Alias (1–40 characters):"), BorderLayout.NORTH)
+        panel.add(JLabel("Alias (1~40 chars):"), BorderLayout.NORTH)
         panel.add(field, BorderLayout.CENTER)
         return panel
     }

@@ -6,6 +6,7 @@ import com.intellij.ide.projectView.PresentationData
 import com.intellij.ide.projectView.impl.nodes.PsiFileNode
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.VirtualFile
+import com.intellij.ui.ColoredTreeCellRenderer
 
 /**
  * Decorates project view nodes by appending an alias string in brackets if one exists.
@@ -24,5 +25,9 @@ class AliasProjectViewNodeDecorator : ProjectViewNodeDecorator {
 
         // Use the location string to render the alias next to the filename.
         data.locationString = "[$alias]"
+    }
+
+    override fun decorate(node: ProjectViewNode<*>, renderer: ColoredTreeCellRenderer) {
+        // PresentationData handles the alias for modern IDEs; extend if needed.
     }
 }
