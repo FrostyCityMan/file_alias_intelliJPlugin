@@ -6,9 +6,6 @@ import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.ui.Messages
 
-/**
- * Action to set a new alias on the selected file.
- */
 class SetAliasAction : AnAction() {
 
     override fun update(e: AnActionEvent) {
@@ -25,7 +22,11 @@ class SetAliasAction : AnAction() {
         if (!dialog.showAndGet()) return
 
         if (!dialog.isValidAlias()) {
-            Messages.showErrorDialog(project, "Alias must be 1–40 characters and cannot contain whitespace characters.", "Invalid Alias")
+            Messages.showErrorDialog(
+                project,
+                "Alias는 1~40자이며 개행/탭을 포함할 수 없습니다.",
+                "Invalid Alias"
+            )
             return
         }
 
