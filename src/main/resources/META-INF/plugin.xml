@@ -1,0 +1,38 @@
+<idea-plugin>
+    <id>com.github.frostycityman.filealias</id>
+    <name>File Alias for Project View</name>
+    <vendor>frostycityman</vendor>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Decorator to append alias text in the project view -->
+        <projectViewNodeDecorator implementation="com.github.frostycityman.inlinesqlcommentor.alias.AliasProjectViewNodeDecorator"/>
+
+        <!-- Register AliasService as a project-level service -->
+        <projectService serviceImplementation="com.github.frostycityman.inlinesqlcommentor.alias.AliasService"/>
+    </extensions>
+
+    <actions>
+        <action id="FileAlias.Set"
+                class="com.github.frostycityman.inlinesqlcommentor.alias.action.SetAliasAction"
+                text="Set Alias..."
+                description="Set alias for selected file">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+        </action>
+
+        <action id="FileAlias.Edit"
+                class="com.github.frostycityman.inlinesqlcommentor.alias.action.EditAliasAction"
+                text="Edit Alias..."
+                description="Edit alias for selected file">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+        </action>
+
+        <action id="FileAlias.Remove"
+                class="com.github.frostycityman.inlinesqlcommentor.alias.action.RemoveAliasAction"
+                text="Remove Alias"
+                description="Remove alias for selected file">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
